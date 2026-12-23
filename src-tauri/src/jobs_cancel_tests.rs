@@ -520,6 +520,9 @@ async fn running_interrupt_requires_authority_confirmation_idle_known_identity_a
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn running_interrupt_dropped_waiter_keeps_busy_guard_until_owned_task_finishes() {
+    // The fixture's workbench_run rides submit_inner, which refuses at entry while a cycle
+    // holds the fence — serialize against every other fence-reaching test (the house gate).
+    let _gate = crate::resources::fence_test_gate();
     let (jobs, id, f, task) = cancel_fixture("interrupt-slow", 200).await;
     let entered = f.lock().unwrap().entered.clone();
     let caller = jobs.clone();

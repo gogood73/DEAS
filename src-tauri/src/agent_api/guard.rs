@@ -253,12 +253,6 @@ pub(crate) fn load(app_data: &Path) -> Result<Option<GuardConfig>, String> {
 /// which the strict vocabulary now refuses. Read it as the unload word (reload
 /// stays off — the shipped posture and the note's recommendation), drop the old
 /// key, and the file validates again. A file that already carries the new words
-/// is untouched.
-/// The one-time migration of the pre-split word: a file written before
-/// `llmCycleUnload`/`llmCycleReload` existed still carries `llmCycleWithRender`,
-/// which the strict vocabulary now refuses. Read it as the unload word (reload
-/// stays off — the shipped posture and the note's recommendation), drop the old
-/// key, and the file validates again. A file that already carries the new words
 /// is untouched. Public so the settings bridge can migrate the panel's snapshot
 /// too: a pre-split file must show the same posture the runtime reads.
 pub(crate) fn migrate_llm_cycle_word(raw: &mut serde_json::Value) {
